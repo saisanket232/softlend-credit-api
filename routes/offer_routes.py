@@ -114,6 +114,12 @@ def update_offer_status(id):
 
     new_status = data.get("status")
 
+    if new_status not in {"active", "disbursed"}:
+        return jsonify({
+            "error": "Invalid transition",
+            "code": "INVALID_TRANSITION"
+        }), 422
+
 
     valid_transitions = {
 
@@ -166,7 +172,7 @@ def update_offer_status(id):
 
         "status": offer.status
 
-    }), 
+    }), 200
 @offer_bp.route("/offers/<int:id>/emi", methods=["GET"])
 def calculate_emi(id):
 

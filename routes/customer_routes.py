@@ -9,9 +9,21 @@ def create_customer():
 
     data = request.get_json()
 
+    if not data:
+        return jsonify({
+            "error": "Request body is required",
+            "code": "INVALID_REQUEST"
+        }), 400
+
     name = data.get("name")
     mobile = data.get("mobile")
     pan = data.get("pan")
+
+    if not name or not mobile or not pan:
+        return jsonify({
+            "error": "name, mobile and pan are required",
+            "code": "MISSING_REQUIRED_FIELDS"
+        }), 400
 
     # Mobile validation
     if not re.match(r'^\d{10}$', mobile):
@@ -65,7 +77,19 @@ def update_credit_score(id):
 
     data = request.get_json()
 
+    if not data:
+        return jsonify({
+            "error": "Request body is required",
+            "code": "INVALID_REQUEST"
+        }), 400
+
     score = data.get("cibil_score")
+
+    if score is None:
+        return jsonify({
+            "error": "cibil_score is required",
+            "code": "MISSING_CIBIL_SCORE"
+        }), 400
 
     customer.cibil_score = score
     customer.score_fetched_at = datetime.now()

@@ -120,6 +120,12 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
+Run the schema migration:
+
+```bash
+python scripts/run_migration.py
+```
+
 ---
 
 # Running the Application
@@ -135,6 +141,14 @@ Server runs on:
 ```
 http://127.0.0.1:5000
 ```
+
+---
+
+# Postman Usage
+
+Import `postman/Softlend.postman_collection.json` into Postman.
+Set the `baseUrl` variable to `http://127.0.0.1:5000` before sending requests.
+The collection includes success and failure examples for each endpoint.
 
 ---
 

@@ -1,0 +1,503 @@
+{
+	"info": {
+		"_postman_id": "d7f1a3d8-5f33-4c69-9f3f-6b0fd32b9bcb",
+		"name": "Softlend Backend API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"description": "Customer credit profile and score-gated loan offer management API for Softlend."
+	},
+	"item": [
+		{
+			"name": "Customers",
+			"item": [
+				{
+					"name": "Create Customer - Success",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Ravi Kumar\",\n  \"mobile\": \"9876543210\",\n  \"pan\": \"ABCDE1234F\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/customers",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"customers"
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Customer - Failure - Invalid PAN",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Ravi Kumar\",\n  \"mobile\": \"9876543210\",\n  \"pan\": \"ABCDE12345\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/customers",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"customers"
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Credit Score - Success",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"cibil_score\": 680\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/customers/{{customerId}}/credit-score",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"customers",
+								"{{customerId}}",
+								"credit-score"
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Credit Score - Failure - Customer Not Found",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"cibil_score\": 680\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/customers/99999/credit-score",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"customers",
+								"99999",
+								"credit-score"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Credit Profile - Success",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/customers/{{customerId}}/credit-profile",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"customers",
+								"{{customerId}}",
+								"credit-profile"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Credit Profile - Failure - Customer Not Found",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/customers/99999/credit-profile",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"customers",
+								"99999",
+								"credit-profile"
+							]
+						}
+					}
+				},
+				{
+					"name": "Improvement Summary - Success",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/customers/{{customerId}}/improvement-summary",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"customers",
+								"{{customerId}}",
+								"improvement-summary"
+							]
+						}
+					}
+				},
+				{
+					"name": "Improvement Summary - Failure - Customer Not Found",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/customers/99999/improvement-summary",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"customers",
+								"99999",
+								"improvement-summary"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Credit Gaps",
+			"item": [
+				{
+					"name": "Add Credit Gap - Success",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"factor\": \"Credit utilisation\",\n  \"current_value\": \"87%\",\n  \"ideal_value\": \"below 30%\",\n  \"impact\": \"high\",\n  \"estimated_score_gain\": 35,\n  \"action_description\": \"Pay down the credit card balance\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/customers/{{customerId}}/credit-gaps",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"customers",
+								"{{customerId}}",
+								"credit-gaps"
+							]
+						}
+					}
+				},
+				{
+					"name": "Add Credit Gap - Failure - Customer Not Found",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"factor\": \"Credit utilisation\",\n  \"current_value\": \"87%\",\n  \"ideal_value\": \"below 30%\",\n  \"impact\": \"high\",\n  \"estimated_score_gain\": 35,\n  \"action_description\": \"Pay down the credit card balance\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/customers/99999/credit-gaps",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"customers",
+								"99999",
+								"credit-gaps"
+							]
+						}
+					}
+				},
+				{
+					"name": "Resolve Credit Gap - Success",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/credit-gaps/{{gapId}}/resolve",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"credit-gaps",
+								"{{gapId}}",
+								"resolve"
+							]
+						}
+					}
+				},
+				{
+					"name": "Resolve Credit Gap - Failure - Gap Not Found",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/credit-gaps/99999/resolve",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"credit-gaps",
+								"99999",
+								"resolve"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Offers",
+			"item": [
+				{
+					"name": "Create Offer - Success",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"lender\": \"HDFC Bank\",\n  \"amount\": 500000,\n  \"interest_rate\": 10.5,\n  \"tenure_months\": 36,\n  \"min_score_required\": 700\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/customers/{{customerId}}/offers",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"customers",
+								"{{customerId}}",
+								"offers"
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Offer - Failure - Customer Not Found",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"lender\": \"HDFC Bank\",\n  \"amount\": 500000,\n  \"interest_rate\": 10.5,\n  \"tenure_months\": 36,\n  \"min_score_required\": 700\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/customers/99999/offers",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"customers",
+								"99999",
+								"offers"
+							]
+						}
+					}
+				},
+				{
+					"name": "List Offers - Success",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/customers/{{customerId}}/offers",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"customers",
+								"{{customerId}}",
+								"offers"
+							]
+						}
+					}
+				},
+				{
+					"name": "List Offers - Failure - Customer Not Found",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/customers/99999/offers",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"customers",
+								"99999",
+								"offers"
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Offer Status - Success - Activate",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"active\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/offers/{{offerId}}/status",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"offers",
+								"{{offerId}}",
+								"status"
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Offer Status - Failure - Locked Offer",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"active\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/offers/{{lockedOfferId}}/status",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"offers",
+								"{{lockedOfferId}}",
+								"status"
+							]
+						}
+					}
+				},
+				{
+					"name": "Calculate EMI - Success",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/offers/{{offerId}}/emi",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"offers",
+								"{{offerId}}",
+								"emi"
+							]
+						}
+					}
+				},
+				{
+					"name": "Calculate EMI - Failure - Offer Not Found",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/offers/99999/emi",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"offers",
+								"99999",
+								"emi"
+							]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://127.0.0.1:5000"
+		},
+		{
+			"key": "customerId",
+			"value": "1"
+		},
+		{
+			"key": "gapId",
+			"value": "1"
+		},
+		{
+			"key": "offerId",
+			"value": "1"
+		},
+		{
+			"key": "lockedOfferId",
+			"value": "2"
+		}
+	]
+}
